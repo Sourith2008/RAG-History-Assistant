@@ -1,7 +1,7 @@
 import streamlit as st
 from app.inference import infer
 st.title("📚 Class IX History RAG Assistant")
-st.markdown("**Ask questions from *India and the Contemporary World-I* and get context-grounded answers powered by Qwen2.5.**")
+st.markdown("**Ask questions from *India and the Contemporary World-I* and get precise, concise, context-grounded answers powered by Qwen2.5.**")
 with st.expander("ℹ️ About this project"):
     st.write("""
     Class IX History RAG Assistant is a Retrieval-Augmented Generation (RAG) chatbot built around the NCERT Class IX History textbook, India and the Contemporary World-I.
@@ -14,6 +14,8 @@ Question → Embedding → FAISS Retrieval → CrossEncoder Reranking → Qwen2.
 The project is designed to demonstrate how retrieval, reranking, and instruction-following generation can be combined to build a lightweight, domain-specific AI assistant.
 
 Note: The underlying language model is a compact 0.5B-parameter model, so occasional factual or contextual errors may occur. Answers should be verified against the textbook when accuracy is critical.
+
+Tip: Ask clear questions for precise answers. The assistant is designed for concise, exam-friendly responses rather than long essays.
     """)
 if "messages" not in st.session_state:
     st.session_state.messages=[]
@@ -55,7 +57,7 @@ Qwen2.5 generates the answer
     st.sidebar.markdown("### 📚 Example Questions")
 
     st.sidebar.markdown("""
-    - What were the main causes of the French Revolution?
+    - What were the main two causes of French revolution - answer precisely.
     - Who was Napoleon?
     - What were the consequences of the Russian Revolution?
     - What was India's role in the Second World War?
