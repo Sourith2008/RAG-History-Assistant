@@ -75,7 +75,7 @@ IMPORTANT RULES:
   )
   outputs=model.generate(
       **inputs,
-      max_new_tokens=128
+      max_new_tokens=200
   )
   length=inputs["input_ids"].shape[-1]
   response=tokenizer.decode(outputs[0][length:],skip_special_tokens=True)
