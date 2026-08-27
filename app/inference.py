@@ -1,11 +1,13 @@
-from app.model import model,tokenizer,embed_model,reranker
+from app.model import model,tokenizer,embed_model
 import faiss
 import pickle
 import numpy as np
+import torch
 
 with open("data/docs.pkl","rb") as f:
     docs=pickle.load(f)
 index=faiss.read_index("data/index.faiss")
+@torch.inference_mode()
 def infer(user_input):
   model.eval()
   top_k=5
@@ -14,17 +16,12 @@ def infer(user_input):
   faiss.normalize_L2(query_embedding)
   distances,indices=index.search(query_embedding,top_k)
   contexts=[docs[i] for i in indices[0]]
-  pairs=[[user_input,doc] for doc in contexts]
-  scores=reranker.predict(pairs)
-  ranked_indices=np.argsort(scores)[::-1]
-  top_contexts=[contexts[i] for i in ranked_indices[:2]]
+  top_contexts=contexts[:2]
   context="\n\n".join(top_contexts)
   messages = [
     {
         "role": "system",
         "content":"""
-You are a Class IX History assistant.
-
 You are a Class IX History assistant.
 
 Answer the user's question ONLY using the supplied context.
@@ -52,6 +49,18 @@ IMPORTANT RULES:
 18. Never combine facts from different historical events, periods, people, or countries.
 19. If the context contains conflicting or insufficient information, do not guess.
 20. Answer directly.
+=======
+Answer the question using ONLY the provided context.
+
+Rules:
+- Give a direct answer.
+- Use 2 to 4 sentences.
+- Do not add information that is not present in the context.
+- Do not guess.
+- If the context does not contain the answer, say:
+  "The answer is not available in the provided text."
+- Do not create lists unless the question asks for a list.
+>>>>>>> d34943c (Removed the Cross-Encoder and modified the chunks)
 """
 
      },
@@ -75,7 +84,7 @@ IMPORTANT RULES:
   )
   outputs=model.generate(
       **inputs,
-      max_new_tokens=200
+      max_new_tokens=128
   )
   length=inputs["input_ids"].shape[-1]
   response=tokenizer.decode(outputs[0][length:],skip_special_tokens=True)
