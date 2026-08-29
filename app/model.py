@@ -1,4 +1,4 @@
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import SentenceTransformer,CrossEncoder
 from transformers import AutoTokenizer, AutoModelForCausalLM,BitsAndBytesConfig
 import torch
 import streamlit as st
@@ -19,8 +19,10 @@ def load_model():
     tokenizer=AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
 
     embed_model=SentenceTransformer("all-MiniLM-L6-v2")
+
+    reranker=CrossEncoder("cross-encoder/ms-marco-MiniLM-L4-v2")
     
     model.eval()
-    return model,tokenizer,embed_model
+    return model,tokenizer,embed_model,reranker
 
 model,tokenizer,embed_model=load_model()
