@@ -1,4 +1,4 @@
-from app.model import model,tokenizer,embed_model
+from app.model import model,tokenizer,embed_model,reranker
 import faiss
 import pickle
 import numpy as np
@@ -16,7 +16,10 @@ def infer(user_input):
   faiss.normalize_L2(query_embedding)
   distances,indices=index.search(query_embedding,top_k)
   contexts=[docs[i] for i in indices[0]]
-  top_contexts=contexts[:2]
+  pairs=[[user_input,doc] for doc in contexts]
+  scores=reranker.predict(pairs)
+  ranked_indices=np.argsort(scores)[::-1]
+  top_contexts=[contexts[i] for i in ranked_indices[:2]]
   context="\n\n".join(top_contexts)
   messages = [
     {
@@ -58,7 +61,7 @@ Rules:
   )
   outputs=model.generate(
       **inputs,
-      max_new_tokens=128
+      max_new_tokens=200
   )
   length=inputs["input_ids"].shape[-1]
   response=tokenizer.decode(outputs[0][length:],skip_special_tokens=True)
