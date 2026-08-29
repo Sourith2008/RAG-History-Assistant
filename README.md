@@ -2,7 +2,7 @@
 
 A Retrieval-Augmented Generation (RAG) chatbot that answers questions from the NCERT Class IX History textbook, *India and the Contemporary World – I*, grounding every answer strictly in the source material.
 
-⚠️ Live demo temporarily unavailable due to CPU/memory constraints on free-tier hosting. See the SmolLM version for an active, lightweight deployment.
+⚠️ Live demo temporarily unavailable due to CPU/memory constraints on free-tier hosting. See the [SmolLM version](https://github.com/Sourith2008/RAG-History-Assistant-SmolLM) for an active, lightweight deployment.
 ---
 
 ## Overview
