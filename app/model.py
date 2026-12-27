@@ -25,4 +25,4 @@ def load_model():
     model.eval()
     return model,tokenizer,embed_model,reranker
 
-model,tokenizer,embed_model=load_model()
+model,tokenizer,embed_model,reranker=load_model()
